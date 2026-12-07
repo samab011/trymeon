@@ -126,12 +126,17 @@ input,textarea{font:inherit; color:inherit}
   transition:border-color var(--fast), background var(--fast);
 }
 .nav.is-stuck .nav__inner{border-color:var(--line); background:rgba(11,11,12,.86)}
-.brand{display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-.03em; font-size:19px}
+/* The wordmark is a 29px-tall link. The negative margin cancels the padding, so
+   the hit area reaches 45px without the bar growing or the logo shifting. */
+.brand{display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-.03em; font-size:19px;
+       padding-block:8px; margin-block:-8px}
 .brand__mark{color:var(--acid); display:flex}
 .brand__word em{font-style:normal; color:var(--acid); margin-left:.26em}
 .nav__links{display:flex; gap:6px}
 .nav__links a{
-  font-size:14px; color:var(--fg-mute); padding:8px 14px; border-radius:99px;
+  /* 14px/1.55 text plus 8px padding came to a 38px target, under the 44px
+     minimum. The pill grows 6px; the bar's layout is unchanged. */
+  font-size:14px; color:var(--fg-mute); padding:12px 14px; border-radius:99px;
   transition:color var(--fast), background var(--fast);
 }
 .nav__links a:hover{color:var(--fg); background:rgba(255,255,255,.06)}
@@ -318,7 +323,7 @@ input,textarea{font:inherit; color:inherit}
   margin-bottom:22px;
 }
 .billing__opt{
-  padding:9px 20px; border-radius:99px; font-size:14px; font-weight:500; color:var(--fg-mute);
+  padding:12px 20px; border-radius:99px; font-size:14px; font-weight:500; color:var(--fg-mute);
   transition:background var(--fast), color var(--fast);
 }
 .billing__opt b{font-family:var(--mono); font-size:11px; color:var(--acid); margin-left:6px}
@@ -541,7 +546,7 @@ input,textarea{font:inherit; color:inherit}
   padding:clamp(18px,2.4vw,26px) clamp(22px,3vw,34px) 0;
 }
 .showcase__tabs button{
-  padding:10px 18px; border-radius:99px; border:1px solid var(--line); font-size:14px;
+  padding:11px 18px; border-radius:99px; border:1px solid var(--line); font-size:14px;
   color:var(--fg-mute); transition:background var(--fast), color var(--fast), border-color var(--fast);
 }
 .showcase__tabs button:hover{color:var(--fg); border-color:rgba(255,255,255,.3)}
